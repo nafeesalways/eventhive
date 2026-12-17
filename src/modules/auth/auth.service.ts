@@ -1,9 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { pool } from "../config/db";
-import { AppError } from "../utils/AppError";
-import { env } from "../config/env";
-
+import { pool } from "../../config/db.js";
+import { env } from "../../config/env.js";
+import { AppError } from "../../utils/AppError.js";
 
 const signup = async (name: string, email: string, password: string, role: string = "attendee") => {
   const exists = await pool.query("SELECT id FROM users WHERE email = $1", [email]);

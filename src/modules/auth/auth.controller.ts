@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
-import { authService } from "./auth.service.js";
+import { authService } from "./auth.service";
+
+
 
 const signup = async (req: Request, res: Response): Promise<void> => {
   const { name, email, password, role } = req.body;
