@@ -1,13 +1,6 @@
 import { z } from "zod";
 
-export const signupSchema = z.object({
-  name: z.string().min(1),
-  email: z.string().email(),
-  password: z.string().min(6),
-  role: z.enum(["attendee", "organizer"]).optional(),
-});
-
-export const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(1),
+export const createBookingSchema = z.object({
+  event_id: z.number().int().positive(),
+  tickets_booked: z.number().int().min(1, "Must be at least 1"),
 });
